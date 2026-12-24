@@ -12,7 +12,7 @@ import { Course, CourseSection } from './models/course.model';
 })
 export class App {
   protected readonly title = signal('AngularTutorial');
-  curso = httpResource<Course>(() => '/data/curso-angular-22.json');
+  curso = httpResource<Course>(() => 'data/curso-angular-22.json');
 
   irAlPaso($event: { sectionSlug: string; stepNumber: number; }) {
     throw new Error('Method not implemented.');
