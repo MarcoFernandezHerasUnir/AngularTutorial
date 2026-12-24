@@ -1,0 +1,33 @@
+<section class="hero-banner">
+  <div class="hero-inner">
+    <div class="hero-info">
+      <span class="badge">
+        ACTUALIZADO A {{ course().framework.name.toUpperCase() }} {{ course().framework.version }}
+      </span>
+
+      <h1 class="hero-title">{{ course().title }}</h1>
+
+      <p class="hero-description">
+        Aprende {{ course().framework.name }} {{ course().framework.version }} paso a paso.
+        Tutorial interactivo por secciones con proyectos reales y nivel {{ course().metadata.level }}.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" (click)="startTutorial.emit()">
+          Empezar Tutorial Gratis →
+        </button>
+        <button type="button" class="btn-secondary" (click)="viewSyllabus.emit()">
+          Ver Temario ({{ totalSteps() }} Pasos)
+        </button>
+      </div>
+
+      <div class="hero-meta">
+        <span>✓ {{ course().sections.length }} Secciones</span>
+        <span>· {{ totalSteps() }} Pasos Guiados</span>
+        @for (tag of course().metadata.tags.slice(0, 2); track tag) {
+          <span>· {{ tag }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

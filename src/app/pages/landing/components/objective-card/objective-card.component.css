@@ -1,0 +1,38 @@
+.objective-card {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.15rem;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.icon-box {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: #0f172a;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.content h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  color: #0f172a;
+}
+
+.content p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.45;
+}

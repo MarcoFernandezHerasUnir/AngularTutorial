@@ -1,5 +1,21 @@
 <main>
-  <app-landing></app-landing>
+  @if (curso.isLoading()) {
+    <div class="loading-state">
+      Cargando el curso...
+    </div>
+  } @else if (curso.error()) {
+    <div class="error-state">
+      <p>Error al cargar el curso.</p>
+      <button type="button" (click)="curso.reload()">Reintentar</button>
+    </div>
+  } @else if (curso.hasValue()) {
+    <app-landing
+      [course]="curso.value()"
+      (startTutorial)="empezar()"
+      (selectSection)="abrirSeccion($event)"
+      (goToStep)="irAlPaso($event)"
+    />
+  }
 </main>
 
 <router-outlet />

@@ -1,0 +1,16 @@
+<section class="objectives-section">
+  <header class="section-header">
+    <h2>¿Qué vas a dominar en {{ frameworkName() }} {{ frameworkVersion() }}?</h2>
+    <p>Diseñado para el desarrollo moderno</p>
+  </header>
+
+  <div class="objectives-grid">
+    @for (obj of objectives(); track obj.title; let i = $index) {
+      <app-objective-card
+        [title]="obj.title"
+        [description]="obj.description"
+        [icon]="i === 0 ? '⚡' : i === 1 ? '🧩' : i === 2 ? '</>' : '🚀'"
+      />
+    }
+  </div>
+</section>

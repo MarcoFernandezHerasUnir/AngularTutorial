@@ -1,3 +1,17 @@
-<p>landing works!</p>
+<main class="course-landing">
+    <app-hero-banner
+        [course]="course()"
+        [totalSteps]="totalSteps()"
+        [previewStep]="previewStep()"
+        (startTutorial)="startTutorial.emit()"
+        (viewSyllabus)="scrollToStructure()"
+    />
 
-<pre>{{ curso | json }}</pre>
+    <div class="landing-content">
+        <app-course-objectives
+        [frameworkName]="course().framework.name"
+        [frameworkVersion]="course().framework.version"
+        [objectives]="featuredObjectives()"
+        />
+    </div>
+</main>
