@@ -1,0 +1,454 @@
+{
+  "courseId": "angular-22-tutorial",
+  "title": "Tutorial: Introducción y Primeros Pasos con Angular 22",
+  "framework": {
+    "name": "Angular",
+    "version": "22",
+    "releaseDate": "2026-06",
+    "maintainer": "Google"
+  },
+  "metadata": {
+    "language": "es",
+    "level": "Básico - Introductorio",
+    "estimatedDurationMinutes": 45,
+    "tags": [
+      "angular",
+      "angular-22",
+      "typescript",
+      "signals",
+      "frontend",
+      "spa"
+    ]
+  },
+  "sections": [
+    {
+      "id": "justificacion",
+      "order": 1,
+      "slug": "justificacion-del-framework",
+      "title": "Justificación del framework",
+      "summary": "Qué es Angular 22, sus aplicaciones principales, los lenguajes en los que se apoya y los requisitos previos.",
+      "subsections": [
+        {
+          "id": "justificacion-a",
+          "letter": "a",
+          "question": "¿Para qué sirve?",
+          "paragraphs": [
+            "Angular es una plataforma y un framework de desarrollo de aplicaciones web de código abierto mantenido por Google. Sirve para construir aplicaciones web interactivas, escalables y de alto rendimiento bajo una arquitectura basada en componentes.",
+            "En Angular 22, el enfoque reactivo basado en Signals se consolida definitivamente: el cambio de detección OnPush pasa a ser el comportamiento por defecto (sustituyendo al antiguo modelo de revisión continua), lo que optimiza drásticamente el rendimiento, y APIs como Signal Forms, resource() y httpResource() alcanzan su versión estable."
+          ],
+          "highlights": [
+            "Arquitectura modular basada en componentes standalone",
+            "Reactividad nativa con Signals y detección de cambios OnPush por defecto",
+            "APIs estables: Signal Forms, resource() y httpResource()"
+          ]
+        },
+        {
+          "id": "justificacion-b",
+          "letter": "b",
+          "question": "¿Qué aplicaciones tiene?",
+          "items": [
+            {
+              "label": "Aplicaciones de página única (SPA)",
+              "description": "Paneles de control (dashboards), CRMs, ERPs y aplicaciones de gestión empresarial."
+            },
+            {
+              "label": "Aplicaciones web progresivas (PWA)",
+              "description": "Aplicaciones instalables con capacidades offline mediante Service Workers."
+            },
+            {
+              "label": "Aplicaciones con renderizado híbrido y en servidor (SSR)",
+              "description": "Portales de comercio electrónico y sitios públicos que requieren optimización SEO y tiempos de carga iniciales rápidos."
+            },
+            {
+              "label": "Integraciones con IA",
+              "description": "Angular 22 incorpora soporte para flujos de desarrollo asistidos por IA y herramientas experimentales como WebMCP."
+            }
+          ]
+        },
+        {
+          "id": "justificacion-c",
+          "letter": "c",
+          "question": "¿Sobre qué lenguajes se apoya?",
+          "items": [
+            {
+              "label": "TypeScript (versión 6.0 soportada en v22)",
+              "description": "Lenguaje principal para la lógica de negocio, componentes y servicios, aportando tipado estático."
+            },
+            {
+              "label": "HTML",
+              "description": "Para definir la estructura y plantillas (templates) de los componentes, enriquecidas con la sintaxis de control de flujo nativa de Angular (@if, @for, @switch)."
+            },
+            {
+              "label": "CSS / SCSS / Sass",
+              "description": "Para el diseño visual y el encapsulamiento de estilos por componente."
+            },
+            {
+              "label": "JavaScript",
+              "description": "El código TypeScript se transpila a JavaScript estándar para que los navegadores puedan ejecutarlo."
+            }
+          ]
+        },
+        {
+          "id": "justificacion-d",
+          "letter": "d",
+          "question": "¿Qué prerrequisitos necesita?",
+          "items": [
+            {
+              "label": "Conocimientos previos",
+              "description": "Dominio básico de HTML, CSS y JavaScript (se recomienda conocer conceptos básicos de TypeScript y el uso de la terminal)."
+            },
+            {
+              "label": "Herramientas de software",
+              "description": "Un editor de código (se recomienda Visual Studio Code junto con la extensión oficial Angular Language Service) y una terminal de comandos."
+            },
+            {
+              "label": "Entorno de ejecución",
+              "description": "Node.js y un gestor de paquetes (npm, pnpm o yarn)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instalacion",
+      "order": 2,
+      "slug": "instalacion",
+      "title": "Instalación",
+      "summary": "Requisitos de entorno, pasos para instalar Node.js y Angular CLI 22, rutas, variables de entorno y uso de bases de datos.",
+      "subsections": [
+        {
+          "id": "instalacion-a",
+          "letter": "a",
+          "question": "¿Se precisa instalación?",
+          "paragraphs": [
+            "Sí. Para desarrollar localmente, necesitas instalar el entorno de ejecución Node.js y la herramienta de línea de comandos Angular CLI."
+          ],
+          "tip": "No es necesario instalar TypeScript de forma independiente, ya que Angular lo incluye por proyecto."
+        },
+        {
+          "id": "instalacion-b",
+          "letter": "b",
+          "question": "¿Qué pasos hay que realizar para realizar la instalación?",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "title": "Instalar Node.js",
+              "description": "Descarga e instala la versión compatible desde la web oficial de Node.js. Esto instalará automáticamente el gestor de paquetes npm."
+            },
+            {
+              "stepNumber": 2,
+              "title": "Verificar Node.js y npm",
+              "description": "Abre una terminal y ejecuta los siguientes comandos para comprobar que se han instalado correctamente:",
+              "codeBlock": {
+                "language": "bash",
+                "code": "node --version\nnpm --version"
+              }
+            },
+            {
+              "stepNumber": 3,
+              "title": "Instalar Angular CLI (versión 22) de forma global",
+              "description": "Ejecuta el comando de instalación global mediante npm:",
+              "codeBlock": {
+                "language": "bash",
+                "code": "npm install -g @angular/cli@22"
+              },
+              "note": {
+                "type": "warning",
+                "platform": "Windows PowerShell",
+                "text": "Si aparece un error de políticas de ejecución al ejecutar comandos globales, ejecuta antes: Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned"
+              }
+            },
+            {
+              "stepNumber": 4,
+              "title": "Verificar la instalación de Angular CLI",
+              "description": "Comprueba la versión instalada con el siguiente comando:",
+              "codeBlock": {
+                "language": "bash",
+                "code": "ng version"
+              }
+            }
+          ]
+        },
+        {
+          "id": "instalacion-c",
+          "letter": "c",
+          "question": "¿Versiones necesarias?",
+          "items": [
+            {
+              "label": "Node.js",
+              "description": "Versión v22.22.3 o superior (también es compatible con líneas más recientes como Node 26)."
+            },
+            {
+              "label": "Angular CLI",
+              "description": "@angular/cli@22."
+            },
+            {
+              "label": "TypeScript",
+              "description": "Soporte completo para TypeScript 6 (gestionado internamente por el proyecto)."
+            }
+          ]
+        },
+        {
+          "id": "instalacion-d",
+          "letter": "d",
+          "question": "¿Rutas para tener en cuenta?",
+          "items": [
+            {
+              "label": "Ruta global de paquetes npm",
+              "description": "Es donde se aloja el ejecutable ng para poder lanzarlo desde cualquier carpeta. En Windows suele ser C:\\Users\\<TuUsuario>\\AppData\\Roaming\\npm, y en Linux/macOS suele ser /usr/local/bin o la ruta configurada por nvm."
+            },
+            {
+              "label": "Carpeta del proyecto (node_modules/)",
+              "description": "Al crear un proyecto, todas las dependencias locales de Angular se descargan dentro de esta subcarpeta."
+            }
+          ]
+        },
+        {
+          "id": "instalacion-e",
+          "letter": "e",
+          "question": "¿Variables de entorno?",
+          "paragraphs": [
+            "Durante la instalación de Node.js, el instalador añade automáticamente las rutas de node y npm a la variable de entorno PATH del sistema. Si tras instalar ng la terminal indica que no reconoce el comando, deberás comprobar que la ruta global de npm esté incluida en el PATH."
+          ]
+        },
+        {
+          "id": "instalacion-f",
+          "letter": "f",
+          "question": "¿Necesita base de datos?",
+          "paragraphs": [
+            "No. Angular es un framework de frontend que se ejecuta en el navegador del cliente. No requiere ninguna base de datos para instalarse ni para funcionar. Si tu aplicación necesita persistencia de datos, Angular se comunica con una API REST o GraphQL externa (por defecto usando fetch() a través de su cliente HTTP o httpResource)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primeros-pasos",
+      "order": 3,
+      "slug": "primeros-pasos-hola-mundo",
+      "title": "Primeros pasos (\"Hola Mundo\")",
+      "summary": "Creación de un proyecto desde cero y modificación del componente raíz usando Signals.",
+      "subsections": [
+        {
+          "id": "primeros-pasos-a",
+          "letter": "a",
+          "question": "Cómo realizar una primera aproximación (\"Hola Mundo\")",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "title": "Crea un nuevo proyecto",
+              "description": "Ejecuta el siguiente comando en una carpeta fuera de cualquier otro proyecto Angular:",
+              "codeBlock": {
+                "language": "bash",
+                "code": "ng new hola-mundo-angular"
+              },
+              "tip": "Puedes pulsar Enter en las preguntas de configuración inicial para aceptar los valores por defecto."
+            },
+            {
+              "stepNumber": 2,
+              "title": "Accede a la carpeta del proyecto",
+              "description": "Muévete al directorio recién creado:",
+              "codeBlock": {
+                "language": "bash",
+                "code": "cd hola-mundo-angular"
+              }
+            },
+            {
+              "stepNumber": 3,
+              "title": "Modifica el componente raíz para mostrar \"Hola Mundo\"",
+              "description": "Abre el archivo src/app/app.ts en tu editor y reemplaza su contenido por el siguiente código (aprovechando los signals y la estrategia OnPush por defecto de Angular 22):",
+              "codeBlock": {
+                "language": "typescript",
+                "filename": "src/app/app.ts",
+                "code": "import { Component, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  imports: [],\n  template: `<h1>{{ mensaje() }}</h1>`,\n  styleUrl: './app.css'\n})\nexport class App {\n  mensaje = signal('¡Hola Mundo desde Angular 22!');\n}"
+              }
+            },
+            {
+              "stepNumber": 4,
+              "title": "Ejecuta el servidor local",
+              "description": "Lanza el servidor de desarrollo (ver apartado siguiente) para visualizar el saludo en pantalla."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utilizacion",
+      "order": 4,
+      "slug": "utilizacion-del-framework",
+      "title": "Utilización del framework",
+      "summary": "Comandos principales de Angular CLI para construir la aplicación y cómo visualizar los resultados en local.",
+      "subsections": [
+        {
+          "id": "utilizacion-a",
+          "letter": "a",
+          "question": "¿Cómo empezar a crear una aplicación base?",
+          "paragraphs": [
+            "El flujo de trabajo estándar se apoya en el comando ng de Angular CLI dentro de la carpeta del proyecto (hola-mundo-angular):"
+          ],
+          "commands": [
+            {
+              "action": "Generar componentes",
+              "command": "ng generate component nombre-componente",
+              "alias": "ng g c nombre-componente",
+              "description": "Crea automáticamente los archivos TypeScript, HTML y CSS listos para usar."
+            },
+            {
+              "action": "Generar servicios",
+              "command": "ng generate service nombre-servicio",
+              "alias": "ng g s nombre-servicio",
+              "description": "Angular 22 introduce también el decorador @Service y soporte para inyección asíncrona con injectAsync()."
+            },
+            {
+              "action": "Ejecutar pruebas unitarias",
+              "command": "ng test",
+              "alias": null,
+              "description": "Lanza la suite de tests unitarios configurada en el proyecto."
+            },
+            {
+              "action": "Compilar para producción",
+              "command": "ng build",
+              "alias": null,
+              "description": "Genera los archivos estáticos optimizados en la carpeta dist/."
+            }
+          ]
+        },
+        {
+          "id": "utilizacion-b",
+          "letter": "b",
+          "question": "¿Cómo visualizar los resultados de la ejecución?",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "title": "Sitúate en el directorio del proyecto",
+              "description": "Asegúrate de estar dentro de la carpeta del proyecto en la terminal."
+            },
+            {
+              "stepNumber": 2,
+              "title": "Ejecuta el servidor de desarrollo local",
+              "description": "Lanza el comando de servidor con apertura automática del navegador (también puedes usar npm start):",
+              "codeBlock": {
+                "language": "bash",
+                "code": "ng serve --open"
+              }
+            },
+            {
+              "stepNumber": 3,
+              "title": "Accede a la URL local",
+              "description": "La aplicación estará disponible en http://localhost:4200/."
+            },
+            {
+              "stepNumber": 4,
+              "title": "Aprovecha la recarga automática",
+              "description": "El servidor cuenta con live reload: cada vez que guardes un cambio en cualquier archivo, Angular recompilará y actualizará el navegador automáticamente."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funcionamiento",
+      "order": 5,
+      "slug": "funcionamiento-del-framework",
+      "title": "Explicación del funcionamiento del framework",
+      "summary": "Estructura interna de archivos, edición de componentes y cómo referenciarlos interna o externamente.",
+      "subsections": [
+        {
+          "id": "funcionamiento-a",
+          "letter": "a",
+          "question": "¿Actúa sobre páginas, ficheros, secciones…?",
+          "paragraphs": [
+            "Angular actúa principalmente sobre componentes (que representan secciones, vistas o widgets de la interfaz) dentro de una única página HTML (src/index.html)."
+          ],
+          "items": [
+            {
+              "label": "src/main.ts",
+              "description": "Es el punto de entrada que arranca la aplicación y monta el componente raíz (App) en el DOM."
+            },
+            {
+              "label": "src/index.html",
+              "description": "Es la plantilla HTML principal de la página única. Contiene la etiqueta <app-root></app-root>, que es donde Angular inyecta dinámicamente toda la aplicación."
+            },
+            {
+              "label": "src/app/",
+              "description": "Contiene la lógica, plantillas y estilos de los distintos componentes que se intercambian o anidan para formar las pantallas de la app."
+            },
+            {
+              "label": "public/",
+              "description": "Carpeta donde se guardan recursos estáticos como imágenes o iconos."
+            }
+          ]
+        },
+        {
+          "id": "funcionamiento-b",
+          "letter": "b",
+          "question": "¿Cómo se editan/modifican los ficheros que actúan en el framework?",
+          "paragraphs": [
+            "Cada componente se controla mediante el decorador @Component en su archivo .ts, donde se vinculan sus tres partes:"
+          ],
+          "items": [
+            {
+              "label": "Lógica (.ts)",
+              "description": "Se edita la clase TypeScript para definir variables reactivas (signals), métodos o peticiones HTTP."
+            },
+            {
+              "label": "Plantilla (.html o propiedad template en línea)",
+              "description": "Se utiliza HTML junto con interpolación ({{ variable() }}), enlace de propiedades ([propiedad]), enlace de eventos ((click)) y directivas de control (@if, @for)."
+            },
+            {
+              "label": "Estilos (.css o .scss)",
+              "description": "Se editan las reglas CSS aplicables exclusivamente a ese componente (encapsulamiento de vistas)."
+            },
+            {
+              "label": "Configuración global",
+              "description": "El comportamiento del compilador y del servidor se modifica en angular.json, las dependencias en package.json y las reglas de TypeScript en tsconfig.json."
+            }
+          ]
+        },
+        {
+          "id": "funcionamiento-c",
+          "letter": "c",
+          "question": "¿Cómo se referencian los ficheros creados desde otras aplicaciones (si es el caso)?",
+          "items": [
+            {
+              "label": "Dentro de la misma aplicación Angular",
+              "description": "Los componentes son standalone por defecto. Para usar un componente en otro, se importa en la cabecera del archivo .ts y se añade al array imports: [MiComponente] dentro del decorador @Component. Después, se usa su selector HTML (<app-mi-componente />) en la plantilla."
+            },
+            {
+              "label": "Desde aplicaciones externas (compilación estándar)",
+              "description": "Al ejecutar ng build, Angular compila toda la aplicación a un conjunto de archivos estándar (index.html, archivos .js y .css) dentro de dist/, los cuales pueden ser servidos por cualquier servidor web (Nginx, Apache, GitHub Pages, ASP.NET o Node.js) y enlazados mediante su URL."
+            },
+            {
+              "label": "Desde aplicaciones externas (Web Components)",
+              "description": "Si se desea incrustar un componente Angular concreto dentro de otra web hecha en otra tecnología, se puede empaquetar como un Web Component (Angular Elements) e importarlo como un script estándar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conclusiones",
+      "order": 6,
+      "slug": "conclusiones",
+      "title": "Conclusiones",
+      "summary": "Alcance del tutorial y objetivos alcanzados tras completarlo.",
+      "objectives": [
+        {
+          "title": "Comprensión conceptual",
+          "description": "Se ha justificado el uso de Angular 22 como un entorno maduro, centrado en el rendimiento reactivo mediante Signals y el cambio de detección OnPush por defecto."
+        },
+        {
+          "title": "Puesta en marcha del entorno",
+          "description": "Se ha dejado configurado correctamente el entorno local con Node.js (v22+) y Angular CLI 22, verificando los requisitos y comprendiendo la ausencia de una dependencia obligatoria de base de datos."
+        },
+        {
+          "title": "Desarrollo y ejecución básica",
+          "description": "Se ha creado una aplicación base desde cero, se ha modificado su componente raíz para implementar el clásico \"Hola Mundo\" y se ha aprendido a levantar el servidor de desarrollo en localhost:4200."
+        },
+        {
+          "title": "Dominio de la estructura",
+          "description": "Se ha identificado la función de los ficheros y carpetas clave (src/app, main.ts, index.html, angular.json), sentando las bases necesarias para escalar el proyecto con nuevos componentes, rutas y consumo de APIs externas."
+        }
+      ]
+    }
+  ]
+}
