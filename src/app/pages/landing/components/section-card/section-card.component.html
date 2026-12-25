@@ -1,0 +1,11 @@
+<article class="section-card" (click)="selected.emit()">
+  <h3>Sección {{ section().order }}: {{ section().title }}</h3>
+  <p class="meta">
+    @if (section().subsections?.length; as apartados ) { {{ apartados }} apartados }
+    @if (stepCount(); as pasos) { ({{ pasos }} pasos) }    
+    @if (durationMinutes(); as mins) {
+      · {{ mins }} min
+    }
+  </p>
+  <p class="summary">{{ section().summary }}</p>
+</article>

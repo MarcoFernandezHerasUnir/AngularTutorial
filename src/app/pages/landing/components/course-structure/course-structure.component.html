@@ -1,0 +1,16 @@
+<section class="structure-section">
+  <header class="section-header">
+    <h2>Estructura del Tutorial: {{ sections().length }} Secciones · {{ totalSteps() }} Pasos</h2>
+  </header>
+
+  <div class="structure-grid">
+    @for (section of sections(); track section.id) {
+      <app-section-card
+        [section]="section"
+        [stepCount]="getStepCount(section)"
+        (selected)="sectionSelected.emit(section)"
+      />
+    }
+
+  </div>
+</section>

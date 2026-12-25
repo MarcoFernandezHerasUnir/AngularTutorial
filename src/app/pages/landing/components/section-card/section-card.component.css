@@ -1,0 +1,35 @@
+.section-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.15rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.section-card:hover {
+  border-color: #0284c7;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+}
+
+.section-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.96rem;
+  color: #0f172a;
+}
+
+.meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.summary {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.45;
+}

@@ -3,9 +3,10 @@ import { Component, computed, input, OnInit, output, signal } from '@angular/cor
 import { Course, CourseSection, CourseStep } from '../../models/course.model';
 import { HeroBannerComponent } from './components/hero-banner/hero-banner.component';
 import { CourseObjectivesComponent } from './components/course-objectives/course-objectives.component';
+import { CourseStructureComponent } from './components/course-structure/course-structure.component';
 
 @Component({
-  imports: [HeroBannerComponent, CourseObjectivesComponent],
+  imports: [HeroBannerComponent, CourseObjectivesComponent, CourseStructureComponent],
   selector: 'app-landing',
   styleUrl: './landing.css',
   templateUrl: './landing.html',

@@ -1,0 +1,10 @@
+.section-header h2 {
+  font-size: 1.35rem;
+  margin: 0 0 1.25rem;
+}
+
+.structure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}

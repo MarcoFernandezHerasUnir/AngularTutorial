@@ -13,5 +13,15 @@
         [frameworkVersion]="course().framework.version"
         [objectives]="featuredObjectives()"
         />
+
+        <app-course-structure
+        id="course-structure"
+        [sections]="course().sections"
+        [totalSteps]="totalSteps()"
+        [estimatedDurationMinutes]="course().metadata.estimatedDurationMinutes"
+        (sectionSelected)="selectSection.emit($event)"
+        />
     </div>
+
+    
 </main>
