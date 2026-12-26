@@ -1,0 +1,50 @@
+<aside class="progress-card">
+  <h2 class="progress-card__title">Tu Progreso</h2>
+
+  <div class="progress-card__summary">
+    <svg class="progress-ring" width="84" height="84" viewBox="0 0 84 84">
+      <circle
+        class="progress-ring__bg"
+        cx="42"
+        cy="42"
+        r="36"
+        stroke-width="8"
+        fill="transparent"
+      />
+      <circle
+        class="progress-ring__fill"
+        cx="42"
+        cy="42"
+        r="36"
+        stroke-width="8"
+        fill="transparent"
+        [attr.stroke-dasharray]="ringCircumference"
+        [attr.stroke-dashoffset]="ringDashOffset()"
+      />
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="progress-ring__text">
+        {{ percentage() }}%
+      </text>
+    </svg>
+
+    <div class="progress-card__counts">
+      <strong>{{ completedCount() }} de {{ totalSteps() }}</strong>
+      <span>pasos completados</span>
+    </div>
+  </div>
+
+  <div class="progress-card__stat">
+    <span>Tiempo invertido:</span>
+    <strong>{{ formattedTimeSpent() }}</strong>
+  </div>
+
+  <div class="progress-card__certificate" [class.unlocked]="progress().certificateUnlocked">
+    <strong>Certificado de finalización</strong>
+    <span>
+      {{ progress().certificateUnlocked ? '¡Desbloqueado!' : 'Se desbloquea al 100%' }}
+    </span>
+  </div>
+
+  <button type="button" class="btn-reset" (click)="resetRequested.emit()">
+    Reiniciar progreso
+  </button>
+</aside>

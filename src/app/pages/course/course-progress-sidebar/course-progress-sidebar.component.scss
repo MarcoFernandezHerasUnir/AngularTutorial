@@ -1,0 +1,88 @@
+.progress-card {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  background: var(--card-bg, #ffffff);
+
+  &__title {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__counts {
+    display: flex;
+    flex-direction: column;
+    strong {
+      font-size: 1.25rem;
+    }
+    span {
+      font-size: 0.85rem;
+      color: var(--text-muted, #6b7280);
+    }
+  }
+
+  &__stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    font-size: 0.9rem;
+  }
+
+  &__certificate {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: #f3f4f6;
+    font-size: 0.85rem;
+
+    &.unlocked {
+      background: #dcfce7;
+      color: #166534;
+    }
+  }
+}
+
+.progress-ring {
+  &__bg {
+    stroke: #e5e7eb;
+  }
+  &__fill {
+    stroke: #0d9488;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.3s ease;
+  }
+  &__text {
+    font-size: 1rem;
+    font-weight: 700;
+    fill: currentColor;
+  }
+}
+
+.btn-reset {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted, #6b7280);
+
+  &:hover {
+    background: #f9fafb;
+  }
+}

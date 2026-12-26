@@ -1,0 +1,42 @@
+<div class="step-item" [class]="'step-item--' + status()">
+  <div class="step-item__content">
+    <div class="step-item__header">
+      <button
+        type="button"
+        class="step-item__check"
+        (click)="toggleComplete.emit(stepKey())"
+        [attr.aria-label]="'Marcar paso ' + stepNumber() + ' como completado'"
+      >
+        {{ status() === 'completed' ? '✓' : stepNumber() }}
+      </button>
+      <div>
+        <h4 class="step-item__title">Paso {{ stepNumber() }}: {{ title() }}</h4>
+        @if (description()) {
+          <p class="step-item__desc">{{ description() }}</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="step-item__actions">
+    @switch (status()) {
+      @case ('completed') {
+        <span class="badge badge--completed">✓ Completado</span>
+      }
+      @case ('current') {
+        <span class="badge badge--current">● Estás aquí</span>
+        <button type="button" class="btn-start" (click)="selectStep.emit(stepKey())">
+          Iniciar Paso
+        </button>
+      }
+      @case ('available') {
+        <button type="button" class="btn-outline" (click)="selectStep.emit(stepKey())">
+          Abrir
+        </button>
+      }
+      @default {
+        <span class="badge badge--locked">Pendiente</span>
+      }
+    }
+  </div>
+</div>

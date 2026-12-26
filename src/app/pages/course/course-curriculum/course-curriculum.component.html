@@ -1,0 +1,15 @@
+<section class="curriculum">
+  <h2 class="curriculum__title">
+    Plan de Estudios y Progreso ({{ totalSteps() }} Pasos)
+  </h2>
+
+  @for (section of course().sections; track section.id; let i = $index) {
+    <app-section-accordion
+      [section]="section"
+      [progress]="progress()"
+      [initiallyExpanded]="i < 2"
+      (toggleComplete)="toggleComplete.emit($event)"
+      (selectStep)="selectStep.emit($event)"
+    />
+  }
+</section>

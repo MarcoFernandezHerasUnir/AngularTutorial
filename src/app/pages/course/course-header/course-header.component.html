@@ -1,0 +1,25 @@
+<header class="course-header">
+  <div class="course-header__info">
+    <h1 class="course-header__title">{{ course().title }}</h1>
+    <div class="course-header__meta">
+      <span>{{ totalSteps() }} Pasos Guiados</span>
+      <span>•</span>
+      <span>{{ course().sections.length }} Secciones</span>
+      <span>•</span>
+      <span>{{ formattedDuration() }}</span>
+      <span>•</span>
+      <span>Nivel: {{ course().metadata.level }}</span>
+      <span>•</span>
+      <span>{{ course().framework.name }} {{ course().framework.version }}</span>
+    </div>
+  </div>
+
+  @if (nextStep(); as step) {
+    <div class="course-header__cta">
+      <button type="button" class="btn-primary" (click)="onContinue()">
+        Continuar Aprendiendo (Paso {{ step.stepNumber }}) →
+      </button>
+      <p class="course-header__next-label">Siguiente: {{ step.title }}</p>
+    </div>
+  }
+</header>

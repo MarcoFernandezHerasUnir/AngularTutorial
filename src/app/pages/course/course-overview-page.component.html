@@ -1,0 +1,29 @@
+<div class="course-page">
+  <app-course-header
+    [course]="course()"
+    [progress]="progress()"
+    [totalSteps]="totalSteps()"
+    [nextStep]="nextStep()"
+    (continueLearning)="onSelectStep($event)"
+  />
+
+  <div class="course-page__grid">
+    <main class="course-page__main">
+      <app-course-curriculum
+        [course]="course()"
+        [progress]="progress()"
+        [totalSteps]="totalSteps()"
+        (toggleComplete)="onToggleStep($event)"
+        (selectStep)="onSelectStep($event)"
+      />
+    </main>
+
+    <div class="course-page__sidebar">
+      <app-course-progress-sidebar
+        [progress]="progress()"
+        [totalSteps]="totalSteps()"
+        (resetRequested)="onResetProgress()"
+      />
+    </div>
+  </div>
+</div>

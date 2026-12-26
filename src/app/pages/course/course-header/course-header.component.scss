@@ -1,0 +1,47 @@
+.course-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted, #6b7280);
+  }
+
+  &__cta {
+    text-align: right;
+  }
+
+  &__next-label {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted, #6b7280);
+  }
+}
+
+.btn-primary {
+  background-color: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #0f766e;
+  }
+}

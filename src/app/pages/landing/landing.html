@@ -1,27 +1,36 @@
 <main class="course-landing">
-    <app-hero-banner
-        [course]="course()"
+    @if (course.isLoading()) {
+        <div class="loading-state">
+        Cargando el curso...
+        </div>
+    } @else if (course.error()) {
+        <div class="error-state">
+        <p>Error al cargar el curso.</p>
+        <button type="button" (click)="course.reload()">Reintentar</button>
+        </div>
+    } @else if (course.hasValue()) {
+        <app-hero-banner
+        [course]="course.value()"
         [totalSteps]="totalSteps()"
         [previewStep]="previewStep()"
-        (startTutorial)="startTutorial.emit()"
+        (startTutorial)="onStartTutorial()"
         (viewSyllabus)="scrollToStructure()"
-    />
-
-    <div class="landing-content">
-        <app-course-objectives
-        [frameworkName]="course().framework.name"
-        [frameworkVersion]="course().framework.version"
-        [objectives]="featuredObjectives()"
         />
 
-        <app-course-structure
-        id="course-structure"
-        [sections]="course().sections"
-        [totalSteps]="totalSteps()"
-        [estimatedDurationMinutes]="course().metadata.estimatedDurationMinutes"
-        (sectionSelected)="selectSection.emit($event)"
-        />
-    </div>
+        <div class="landing-content">
+            <app-course-objectives
+            [frameworkName]="course.value().framework.name"
+            [frameworkVersion]="course.value().framework.version"
+            [objectives]="featuredObjectives()"
+            />
 
-    
+            <app-course-structure
+            id="course-structure"
+            [sections]="course.value().sections"
+            [totalSteps]="totalSteps()"
+            [estimatedDurationMinutes]="course.value().metadata.estimatedDurationMinutes"
+            (sectionSelected)="onSectionSelected($event)"
+            />
+        </div>
+    }
 </main>

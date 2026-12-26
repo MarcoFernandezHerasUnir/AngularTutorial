@@ -1,0 +1,52 @@
+<section class="accordion">
+  <button type="button" class="accordion__header" (click)="toggleExpand()">
+    <div class="accordion__title-group">
+      <h3>Sección {{ section().order }}: {{ section().title }}</h3>
+      <p>{{ section().summary }}</p>
+    </div>
+
+    <div class="accordion__meta">
+      <span class="pill">
+        {{ completedCount() }}/{{ sectionStepKeys().length }} completados
+      </span>
+      <span class="pill pill--pct">{{ completionPercentage() }}%</span>
+      <span class="accordion__chevron">{{ expanded() ? '▲' : '▼' }}</span>
+    </div>
+  </button>
+
+  @if (expanded()) {
+    <div class="accordion__body">
+      @for (sub of section().subsections ?? []; track sub.id) {
+        <div class="subsection">
+          <h4 class="subsection__title">{{ sub.letter }}. {{ sub.question }}</h4>
+
+          @if (sub.steps && sub.steps.length > 0) {
+            @for (step of sub.steps; track step.stepNumber) {
+              @let key = getStepKey(sub.id, step.stepNumber);
+              <app-step-item
+                [stepKey]="key"
+                [stepNumber]="step.stepNumber"
+                [title]="step.title"
+                [description]="step.description"
+                [status]="getStepStatus(key)"
+                (toggleComplete)="toggleComplete.emit($event)"
+                (selectStep)="selectStep.emit($event)"
+              />
+            }
+          } @else {
+            @let key = getStepKey(sub.id);
+            <app-step-item
+              [stepKey]="key"
+              [stepNumber]="1"
+              [title]="sub.question"
+              [description]="sub.paragraphs?.[0] ?? ''"
+              [status]="getStepStatus(key)"
+              (toggleComplete)="toggleComplete.emit($event)"
+              (selectStep)="selectStep.emit($event)"
+            />
+          }
+        </div>
+      }
+    </div>
+  }
+</section>
